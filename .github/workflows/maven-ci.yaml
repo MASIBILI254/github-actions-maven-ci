@@ -37,4 +37,16 @@ jobs:
         with:
           name: artifact-data
           path: '**/target/*.jar'
-        
+  deploy:
+    needs: build
+    name: taking artifacts of maven
+    runs-on: ubuntu-latest
+    steps:
+    - name: get artifacts from build job
+      uses: actions/download-artifact@v7
+      with:
+        name: artifact-data
+    - name: list my artifacts
+      run: ls 
+
+      
