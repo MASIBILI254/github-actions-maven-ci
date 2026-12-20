@@ -53,5 +53,6 @@ jobs:
         name: artifact-data
     - name: list my artifacts
       run: ls -lh target/*.jar
-
+    - name : getting artifact name
+      run: echo "artifact-name=${{ needs.build.outputs.artifact-data }}" >> $GITHUB_ENV
       
