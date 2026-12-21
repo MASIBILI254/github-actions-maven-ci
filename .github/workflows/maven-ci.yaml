@@ -75,7 +75,6 @@ jobs:
         with:
           name: artifact-data
           path: target/*.jar
-
   deploy:
     needs: build
     name: Download Maven artifacts
